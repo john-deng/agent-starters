@@ -1,0 +1,41 @@
+app:
+  project: hiboot-eino-example
+  profiles:
+    active: default
+
+eino:
+  default-provider: openai
+
+  providers:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      model: gpt-5
+      base-url: ${OPENAI_BASE_URL}
+
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      model: claude-3-opus-20240229
+
+    ollama:
+      base-url: http://localhost:11434
+      model: llama3
+
+  agent:
+    default-pattern: react
+    max-iterations: 10
+    timeout: 60
+
+  tools:
+    enabled:
+      - http
+      - shell
+      - file
+      - git
+      - websearch
+    shell:
+      allowed-commands: []
+      working-dir: /tmp
+    file:
+      base-path: /tmp
+    git:
+      working-dir: ""

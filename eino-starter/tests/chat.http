@@ -1,0 +1,26 @@
+# curl -X POST {{host}}/chat
+#    -H "Content-Type: application/json"
+#    -d '{"working_dir": "/home/ide/workspace/agent-starters", "message":
+@session_id = "d9c27f72-dac3-4b63-83d4-168741b2ea6f"
+
+###
+POST {{host}}/chat
+Content-Type: application/json
+
+{
+  "working_dir": "/home/ide/workspace/agent-starters",
+  "message": "search openclaw in https://openclaw.ai/, understand what does it do, how does it work"
+}
+
+###
+
+POST {{host}}/chat
+Content-Type: application/json
+
+{
+  "session_id": "90cde056-8b0f-46f3-88ba-5c7319ad925e",
+  "working_dir": "/home/ide/workspace/agent-starters",
+  "message": "tell me the tech stack it uses"
+}
+
+
